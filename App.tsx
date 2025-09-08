@@ -17,10 +17,8 @@ const App = () => {
       <Text style={styles.info}>NIM: 105022310094</Text>
       <Text style={styles.info}>Registration Num: S22310444</Text>
       <Text style={styles.info}>Age: 20</Text>
-      <Text style={styles.info}>Subject: MAD</Text>
       <Text style={styles.info}>Major: Informatika</Text>
-      <Text style={styles.info}>Hobby: Basket</Text>
-      <Text style={styles.info}>Dreams: Boxer</Text>
+      
       </View>
       </View>
     </View>
