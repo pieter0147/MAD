@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 25,
     textAlign: 'center',
-    margin: 30,
+    margin: 20,
     fontWeight: '500',
     borderRadius: 10,
   },
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     borderColor: 'black',
     borderWidth: 5,
     padding: 15,
-    margin: 15,
+    margin: 10,
     borderRadius: 20,
     alignItems: 'center'
   },
@@ -64,6 +64,8 @@ const styles = StyleSheet.create({
   Image: {
     width: 200,
     height: 250,
-    resizeMode: 'contain',
+    borderWidth: 3,
+    borderColor: "#000000ff",
+    marginBottom: 10,
   },
 });
