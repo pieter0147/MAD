@@ -8,7 +8,7 @@ const App = () => {
     <View>
       <View style={styles.redbox}>
         <Text style={styles.title}>My Profile</Text>
-        <View style={styles.profile}>
+        <View>
       <Image
           source={require('./assets/marco.jpeg')}
           style={styles.Image}
