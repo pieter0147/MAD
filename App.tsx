@@ -1,69 +1,91 @@
-import React from 'react';
-import {StyleSheet, Text, View, Image} from 'react-native';
+import React, { useState } from 'react';
+import {
+  SafeAreaView,
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
 
-//komponen fungsi yang return JSX
-const App = () => {
+export default function App() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSignIn = () => {
+    console.log('Username:', username);
+    console.log('Password:', password);
+  };
+
   return (
-    // JSX
-    <View>
-      <View style={styles.redbox}>
-        <Text style={styles.title}>My Profile</Text>
-        <View>
-      <Image
-          source={require('./assets/marco.jpeg')}
-          style={styles.Image}
+    <SafeAreaView style={styles.container}>
+      <View style={styles.innerContainer}>
+
+        <Text style={styles.title}>Welcome</Text>
+
+        <Text style={styles.label}>Username</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Masukan username anda"
+          value={username}
+          onChangeText={setUsername}
         />
-      <Text style={styles.name}>Pieter, Marcovan Filippo Leanro</Text>
-      <Text style={styles.info}>NIM: 105022310094</Text>
-      <Text style={styles.info}>Registration Num: S22310444</Text>
-      <Text style={styles.info}>Age: 20</Text>
-      <Text style={styles.info}>Major: Informatika</Text>
-      
+
+        <Text style={styles.label}>Password</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Masukan password anda"
+          secureTextEntry
+          value={password}
+          onChangeText={setPassword}
+        />
+
+        <TouchableOpacity style={styles.button} onPress={handleSignIn}>
+          <Text style={styles.buttonText}>Sign In</Text>
+        </TouchableOpacity>
       </View>
-      </View>
-    </View>
+    </SafeAreaView>
   );
-};
+}
 
-export default App;
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  innerContainer: {
+    flex: 1,
+    padding: 20,
+    justifyContent: 'center',
+  },
   title: {
-    backgroundColor: 'black',
-    color: 'white',
-    fontSize: 25,
-    textAlign: 'center',
-    margin: 20,
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 30,
+  },
+  label: {
+    fontSize: 16,
     fontWeight: '500',
-    borderRadius: 10,
-  },
-
-  redbox: {
-    backgroundColor: "#E5E0D9",
-    borderColor: 'black',
-    borderWidth: 5,
-    padding: 15,
-    margin: 10,
-    borderRadius: 20,
-    alignItems: 'center'
-  },
-  
-  name: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#222",
-    marginBottom: 10
-  },
-
-  info: {
-    fontSize: 18,
-    color: "#000000ff",
-    marginBottom: 5
-  },
-  Image: {
-    width: 200,
-    height: 250,
-    borderWidth: 3,
-    borderColor: "#000000ff",
     marginBottom: 10,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+    marginBottom: 25,
+    fontSize: 16,
+  },
+  button: {
+    backgroundColor: '#FF6600',
+    paddingVertical: 14,
+    borderRadius: 6,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
