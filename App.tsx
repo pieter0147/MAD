@@ -4,15 +4,15 @@ import {
   View,
   Text,
   TextInput,
-  TouchableOpacity,
   StyleSheet,
 } from 'react-native';
+import Button from './components/Button'; // <-- Import Button di sini
 
 export default function App() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleSignIn = () => {
+  const p = () => {
     console.log('Username:', username);
     console.log('Password:', password);
   };
@@ -40,9 +40,12 @@ export default function App() {
           onChangeText={setPassword}
         />
 
-        <TouchableOpacity style={styles.button} onPress={handleSignIn}>
-          <Text style={styles.buttonText}>Sign In</Text>
-        </TouchableOpacity>
+        {/* Memanggil component Button */}
+        <Button label="Sign In" color="orange" colorText="white" />
+        <Button label="Sign In Google" color="red" colorText="white" />
+        <Button label="Sign In Facebook" color="blue" colorText="white" />
+        <Button label="Sign In Apple" color="black" colorText="white" />
+
       </View>
     </SafeAreaView>
   );
@@ -76,16 +79,5 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     marginBottom: 25,
     fontSize: 16,
-  },
-  button: {
-    backgroundColor: '#FF6600',
-    paddingVertical: 14,
-    borderRadius: 6,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
   },
 });
