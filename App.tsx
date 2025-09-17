@@ -40,7 +40,6 @@ export default function App() {
           onChangeText={setPassword}
         />
 
-        {/* Memanggil component Button */}
         <Button label="Sign In" color="orange" colorText="white" />
         <Button label="Sign In Google" color="red" colorText="white" />
         <Button label="Sign In Facebook" color="blue" colorText="white" />
