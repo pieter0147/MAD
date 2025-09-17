@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-} from 'react-native';
+import {SafeAreaView, View, Text, TextInput,StyleSheet,} from 'react-native';
 import Button from './components/Button'; // <-- Import Button di sini
 
 export default function App() {
@@ -13,8 +7,7 @@ export default function App() {
   const [password, setPassword] = useState('');
 
   const p = () => {
-    console.log('Username:', username);
-    console.log('Password:', password);
+      console.log('Button di klik');
   };
 
   return (
@@ -40,10 +33,10 @@ export default function App() {
           onChangeText={setPassword}
         />
 
-        <Button label="Sign In" color="orange" colorText="white" />
-        <Button label="Sign In Google" color="red" colorText="white" />
-        <Button label="Sign In Facebook" color="blue" colorText="white" />
-        <Button label="Sign In Apple" color="black" colorText="white" />
+        <Button label="Sign In" color="orange" colorText="white" onPress= {p} />
+        <Button label="Sign In Google" color="red" colorText="white" onPress={p} />
+        <Button label="Sign In Facebook" color="blue" colorText="white" onPress={p} />
+        <Button label="Sign In Apple" color="black" colorText="white" onPress={p}/>
 
       </View>
     </SafeAreaView>
