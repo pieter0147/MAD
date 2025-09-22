@@ -1,36 +1,35 @@
-import React from 'react';
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
-import TextInput from './components/TextInput';
-import Button from './components/Button';
+import {TextInput as Input, Text, StyleSheet} from 'react-native';
 
-const Login = () => {
+const TextInput = ({placeholder, label, value, onChangeText, ...rest}) => {
+  // Fungsi untuk memfilter input agar hanya angka
+  const handleChange = text => {
+    const filteredText = text.replace(/[^0-9]/g, '');
+    onChangeText && onChangeText(filteredText);
+  };
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Welcome</Text>
-      <TextInput placeholder="Masukan username anda" label="Username" />
-      <TextInput
-        placeholder="Masukan password anda"
-        label="Password"
-        secureTextEntry={true}
-      />
-      <Button label="Sign In" />
-      <Button label="Create New Account" color="#797171" colorText="#ffffff" />
-    </View>
+    <>
+      <Text style={styles.label}>{label}</Text>
+      <Input style={styles.input} placeholder={placeholder} {...rest} />
+    </>
   );
 };
 
-export default Login;
+export default TextInput;
 
 const styles = StyleSheet.create({
-  container: {
-    paddingTop: 60,
-    paddingHorizontal: 30,
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
+  input: {
+    borderWidth: 1,
+    borderColor: 'black',
+    borderRadius: 5,
+    height: 45,
+    paddingHorizontal: 10,
+    marginBottom: 20,
+    fontSize: 14,
     color: 'black',
-    marginBottom: 40,
+  },
+  label: {
+    fontWeight: 'bold',
+    fontSize: 18,
   },
 });

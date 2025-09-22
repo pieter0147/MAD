@@ -1,75 +1,77 @@
-import React, { useState } from 'react';
-import {SafeAreaView, View, Text, TextInput,StyleSheet,} from 'react-native';
-import Button from './components/Button'; // <-- Import Button di sini
+import React, {useState} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+import TextInput from './components/TextInput';
+import Button from './components/Button';
 
-export default function App() {
+const Login = () => {
+  const [nama, setNama] = useState('');
   const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
+  const [address, setAddress] = useState('');
+  const [phone, setPhone] = useState('');
 
-  const p = () => {
-      console.log('Button di klik');
+  const onSignIn = () => {
+    console.log({
+      nama,
+      username,
+      email,
+      address,
+      phone,
+    });
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.innerContainer}>
+    <View style={styles.container}>
+      <Text style={styles.title}>Registration</Text>
+      <TextInput
+        placeholder="Masukan nama lengkap anda"
+        label="Nama"
+        onChangeText={setNama}
+      />
+      <TextInput
+        placeholder="Masukkan username anda"
+        label="Username"
+        onChangeText={setUsername}
+      />
+      <TextInput
+        placeholder="Masukkan email anda"
+        label="Email"
+        onChangeText={setEmail}
+      />
+      <TextInput
+        placeholder="Masukkan alamat anda"
+        label="Address"
+        onChangeText={setAddress}
+      />
+      <TextInput
+        placeholder="Masukkan nomor telepon anda"
+        label="Phone Number"
+        value={phone}
+        onChangeText={text => {
+          // hanya angka yang boleh dimasukkan
+          const numericText = text.replace(/[^0-9]/g, '');
+          setPhone(numericText);
+        }}
+        keyboardType="numeric"
+      />
 
-        <Text style={styles.title}>Welcome</Text>
-
-        <Text style={styles.label}>Username</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Masukan username anda"
-          value={username}
-          onChangeText={setUsername}
-        />
-
-        <Text style={styles.label}>Password</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Masukan password anda"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
-
-        <Button label="Sign In" color="orange" colorText="white" onPress= {p} />
-        <Button label="Sign In Google" color="red" colorText="white" onPress={p} />
-        <Button label="Sign In Facebook" color="blue" colorText="white" onPress={p} />
-        <Button label="Sign In Apple" color="black" colorText="white" onPress={p}/>
-
-      </View>
-    </SafeAreaView>
+      <Button label="Register" onPress={onSignIn} />
+    </View>
   );
-}
+};
+
+export default Login;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    paddingTop: 60,
+    paddingHorizontal: 30,
     backgroundColor: '#fff',
-  },
-  innerContainer: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
   },
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    marginBottom: 30,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: '500',
-    marginBottom: 10,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    marginBottom: 25,
-    fontSize: 16,
+    color: 'black',
+    marginBottom: 40,
   },
 });
