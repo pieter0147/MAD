@@ -1,11 +1,11 @@
 import React from 'react';
 import {TouchableOpacity, StyleSheet, Text} from 'react-native';
 
-const Button = ({label, color = 'orange', colorText = 'black', onPress}) => {
+const Button = ({label, color = '#bb00ffff', colorText = '#fff', onPress}) => {
   return (
     <TouchableOpacity
       style={styles.button(color)}
-      activeOpacity={0.5}
+      activeOpacity={0.7}
       onPress={onPress}>
       <Text style={styles.buttonText(colorText)}>{label}</Text>
     </TouchableOpacity>
@@ -15,16 +15,17 @@ const Button = ({label, color = 'orange', colorText = 'black', onPress}) => {
 export default Button;
 
 const styles = StyleSheet.create({
-  button: color => ({
+  button: (color: string) => ({
     backgroundColor: color,
-    height: 45,
-    borderRadius: 20,
+    height: 55,
+    borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 20,
   }),
-  buttonText: colorText => ({
+  buttonText: (colorText: string) => ({
     color: colorText,
-    fontSize: 16,
+    fontSize: 18,
+    fontWeight: '600',
   }),
 });

@@ -1,18 +1,17 @@
-// components/Title.js
 import React from 'react';
 import {Text, StyleSheet} from 'react-native';
 
-const Title = ({text}) => {
-  return <Text style={styles.title}>{text}</Text>;
+const Title = ({children, color = 'black'}) => {
+  return <Text style={styles.title(color)}>{children}</Text>;
 };
 
 export default Title;
 
 const styles = StyleSheet.create({
-  title: {
-    fontSize: 28,
+  title: (color: string) => ({
+    fontSize: 32,
     fontWeight: 'bold',
+    color: color,
     marginBottom: 30,
-    textAlign: 'center',
-  },
+  }),
 });

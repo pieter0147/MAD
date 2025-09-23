@@ -1,18 +1,29 @@
 import React, {useState} from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {StyleSheet, View, Text} from 'react-native';
+import Title from './components/Title';
 import TextInput from './components/TextInput';
 import Button from './components/Button';
 
-const Login = () => {
-  const [nama, setNama] = useState('');
+const Registration = () => {
+  const [name, setName] = useState('');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
 
-  const onSignIn = () => {
+  const handlePhoneChange = text => {
+    if (/[^0-9]/.test(text)) {
+      setPhoneError('Only numbers may be entered');
+    } else {
+      setPhoneError('');
+    }
+    setPhone(text.replace(/[^0-9]/g, ''));
+  };
+
+  const onRegister = () => {
     console.log({
-      nama,
+      name,
       username,
       email,
       address,
@@ -22,56 +33,64 @@ const Login = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Registration</Text>
+      <Title>Registration</Title>
+
       <TextInput
-        placeholder="Masukan nama lengkap anda"
-        label="Nama"
-        onChangeText={setNama}
-      />
-      <TextInput
-        placeholder="Masukkan username anda"
-        label="Username"
-        onChangeText={setUsername}
-      />
-      <TextInput
-        placeholder="Masukkan email anda"
-        label="Email"
-        onChangeText={setEmail}
-      />
-      <TextInput
-        placeholder="Masukkan alamat anda"
-        label="Address"
-        onChangeText={setAddress}
-      />
-      <TextInput
-        placeholder="Masukkan nomor telepon anda"
-        label="Phone Number"
-        value={phone}
-        onChangeText={text => {
-          // hanya angka yang boleh dimasukkan
-          const numericText = text.replace(/[^0-9]/g, '');
-          setPhone(numericText);
-        }}
-        keyboardType="numeric"
+        placeholder='Enter your full name'
+        label='Name'
+        value={name}
+        onChangeText={text => setName(text)}
       />
 
-      <Button label="Register" onPress={onSignIn} />
+      <TextInput
+        placeholder='Enter your username'
+        label='Username'
+        value={username}
+        onChangeText={text => setUsername(text)}
+      />
+
+      <TextInput
+        placeholder='Enter your email'
+        label='Email'
+        value={email}
+        onChangeText={text => setEmail(text)}
+        keyboardType='email-address'
+      />
+
+      <TextInput
+        placeholder="Enter your address"
+        label="Address"
+        value={address}
+        onChangeText={text => setAddress(text)}
+      />
+
+      <TextInput
+        placeholder='Enter your phone number'
+        label='Phone Number'
+        value={phone}
+        onChangeText={handlePhoneChange}
+        keyboardType='numeric'
+      />
+      {phoneError ? <Text style={styles.error}>{phoneError}</Text> : null}
+
+      <Button label='Register' onPress={onRegister} color='magenta' />
     </View>
   );
 };
 
-export default Login;
+export default Registration;
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 60,
-    paddingHorizontal: 30,
+    flex: 1,
+    paddingTop: 50,
+    paddingHorizontal: 25,
     backgroundColor: '#fff',
   },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: 'black',
-    marginBottom: 40,
+  error: {
+    fontSize: 12,
+    color: 'red',
+    marginBottom: 10,
+    marginTop: -10,
   },
 });
